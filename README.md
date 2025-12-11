@@ -58,4 +58,4 @@ To run this project locally:
 Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
-*Designed & Developed with ❤️ for Smock Shop*
+*Designed & Developed with ❤️ by **prettyvatt00** for Smock Shop*

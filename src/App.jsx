@@ -608,7 +608,7 @@ function SiteFooter() {
                     <FooterLink href="#">Mapa del Sitio</FooterLink>
                 </FooterCol>
             </FooterGrid>
-            <Copyright>© 2025 SMOCK SHOP. TODOS LOS DERECHOS RESERVADOS.</Copyright>
+            <Copyright>© 2025 SMOCK SHOP. TODOS LOS DERECHOS RESERVADOS. | Developed by prettyvatt00</Copyright>
         </Footer>
     );
 }
