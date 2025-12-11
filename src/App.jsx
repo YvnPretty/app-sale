@@ -614,12 +614,15 @@ function SiteFooter() {
 }
 
 function LoginModal({ onClose, onLogin }) {
+    const [isRegister, setIsRegister] = useState(false);
+    const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [errors, setErrors] = useState({});
 
     const validate = () => {
         const newErrors = {};
+        if (isRegister && name.length < 2) newErrors.name = 'Ingresa tu nombre completo';
         if (!email.includes('@')) newErrors.email = 'Ingresa un email válido';
         if (password.length < 6) newErrors.password = 'La contraseña debe tener al menos 6 caracteres';
         setErrors(newErrors);
@@ -629,7 +632,7 @@ function LoginModal({ onClose, onLogin }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         if (validate()) {
-            onLogin({ name: 'Usuario Demo', email });
+            onLogin({ name: isRegister ? name : 'Usuario Demo', email });
             onClose();
         }
     };
@@ -638,11 +641,26 @@ function LoginModal({ onClose, onLogin }) {
         <ModalOverlay onClick={onClose}>
             <ModalContent onClick={e => e.stopPropagation()}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 30 }}>
-                    <Title style={{ fontSize: 24 }}>INICIAR SESIÓN</Title>
+                    <Title style={{ fontSize: 24 }}>{isRegister ? 'CREAR CUENTA' : 'INICIAR SESIÓN'}</Title>
                     <button onClick={onClose} style={{ border: 'none', background: 'transparent', fontSize: 24, cursor: 'pointer' }}>✕</button>
                 </div>
 
                 <form onSubmit={handleSubmit}>
+                    {isRegister && (
+                        <InputGroup>
+                            <Input
+                                $error={errors.name}
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                onFocus={() => setErrors({ ...errors, name: null })}
+                            />
+                            <InputLabel $active={name.length > 0} $error={errors.name}>
+                                Nombre Completo
+                            </InputLabel>
+                            {errors.name && <ErrorMsg>{errors.name}</ErrorMsg>}
+                        </InputGroup>
+                    )}
+
                     <InputGroup>
                         <Input
                             $error={errors.email}
@@ -670,10 +688,21 @@ function LoginModal({ onClose, onLogin }) {
                         {errors.password && <ErrorMsg>{errors.password}</ErrorMsg>}
                     </InputGroup>
 
-                    <BlackBtn type="submit">ENTRAR</BlackBtn>
+                    <BlackBtn type="submit">{isRegister ? 'REGISTRARSE' : 'ENTRAR'}</BlackBtn>
 
-                    <div style={{ marginTop: 20, fontSize: 12 }}>
-                        <a href="#" style={{ color: 'black', textDecoration: 'underline' }}>¿Olvidaste tu contraseña?</a>
+                    <div style={{ marginTop: 20, fontSize: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                        {!isRegister && <a href="#" style={{ color: '#666', textDecoration: 'underline' }}>¿Olvidaste tu contraseña?</a>}
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setIsRegister(!isRegister);
+                                setErrors({});
+                            }}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', fontWeight: 700, textDecoration: 'underline' }}
+                        >
+                            {isRegister ? '¿Ya tienes cuenta? Inicia Sesión' : '¿No tienes cuenta? Regístrate'}
+                        </button>
                     </div>
                 </form>
             </ModalContent>
